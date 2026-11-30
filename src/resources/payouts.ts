@@ -10,7 +10,9 @@ import {
   ResourceSearchPage,
   ResourceSearchRequest,
   SchedulePayoutRequest,
+  SetPayoutBTAgingSpecRequest,
   SetPayoutDestinationsRequest,
+  SetPayoutLimitsRequest,
 } from '../types';
 import { throwIfValidationErrors, validateRequired } from '../utils/validation';
 
@@ -25,6 +27,24 @@ export class Payouts {
 
     return this.httpClient.postResource<PayoutSettingsMutation>(
       '/payouts/set_destinations',
+      'settings',
+      request
+    );
+  }
+
+  /** Set the inclusive GHS payout range in minor currency units. */
+  async setLimits(request: SetPayoutLimitsRequest): Promise<PayoutSettingsMutation> {
+    return this.httpClient.postResource<PayoutSettingsMutation>(
+      '/payouts/set_limits',
+      'settings',
+      request
+    );
+  }
+
+  /** Select the balance-transaction aging rule used for payouts. */
+  async setBTAgingSpec(request: SetPayoutBTAgingSpecRequest): Promise<PayoutSettingsMutation> {
+    return this.httpClient.postResource<PayoutSettingsMutation>(
+      '/payouts/set_bt_aging_spec',
       'settings',
       request
     );

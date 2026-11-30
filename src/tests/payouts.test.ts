@@ -1,7 +1,7 @@
 import { describe, it, expect, expectTypeOf, vi, beforeEach } from 'vitest';
 import { Payouts } from '../resources/payouts';
 import { HttpClient } from '../http-client';
-import { PayoutBalanceTransactionStatuses } from '../types/payouts';
+import { PayoutBalanceTransactionStatuses, PayoutBTAgingSpecIds } from '../types/payouts';
 import type {
   Payout,
   PayoutBalanceTransaction,
@@ -59,6 +59,25 @@ describe('Payouts', () => {
     expect(postSpy).toHaveBeenCalledWith('/payouts/enable', {});
   });
 
+  it('sets typed payout limits and balance-transaction aging', async () => {
+    const mockResponse = {
+      settings: { limits: { amount: { ghs: { min: { value: 25000 }, max: { value: 500000 } } } } },
+    };
+    const postSpy = vi.spyOn(httpClient, 'post').mockResolvedValue(mockResponse);
+
+    await payouts.setLimits({ limits: { amount: { ghs: { min: 25000, max: 500000 } } } });
+    await payouts.setBTAgingSpec({
+      btAgingSpec: { id: PayoutBTAgingSpecIds.Hourly48 },
+    });
+
+    expect(postSpy).toHaveBeenCalledWith('/payouts/set_limits', {
+      limits: { amount: { ghs: { min: 25000, max: 500000 } } },
+    });
+    expect(postSpy).toHaveBeenCalledWith('/payouts/set_bt_aging_spec', {
+      btAgingSpec: { id: 'bt_aging_spec_48_hourly' },
+    });
+  });
+
   it('should cancel scheduled payout', async () => {
     const mockResponse = { payout: { id: 'po_123', status: 'canceled' } };
     const postSpy = vi.spyOn(httpClient, 'post').mockResolvedValue(mockResponse);
@@ -87,5 +106,6 @@ describe('Payouts', () => {
       PayoutDestinations | undefined
     >();
     expectTypeOf<PayoutSettingsMutation['limits']>().toEqualTypeOf<PayoutSettingsLimits>();
+    expectTypeOf<PayoutSettingsLimits['amount']['ghs']['min']['value']>().toEqualTypeOf<number>();
   });
 });

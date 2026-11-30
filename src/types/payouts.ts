@@ -61,13 +61,21 @@ export interface PayoutSettingsMutationSchedule {
   type: string;
 }
 
+export interface PayoutLimitValue {
+  value: number;
+}
+
 export interface PayoutAmountLimits {
-  min: Amount;
-  max: Amount;
+  min: PayoutLimitValue;
+  max: PayoutLimitValue;
+}
+
+export interface PayoutAmountLimitsByCurrency {
+  ghs: PayoutAmountLimits;
 }
 
 export interface PayoutSettingsLimits {
-  amount: PayoutAmountLimits;
+  amount: PayoutAmountLimitsByCurrency;
 }
 
 export interface PayoutSettingsLookup {
@@ -92,6 +100,41 @@ export interface PayoutDestinations {
 
 export interface SetPayoutDestinationsRequest {
   destinations: PayoutDestinations;
+}
+
+/** Inclusive GHS payout range, expressed in pesewas. */
+export interface PayoutAmountRangeInput {
+  min: number;
+  max: number;
+}
+
+/** Closed set of currency-specific payout limits accepted by the API. */
+export interface PayoutAmountLimitsInput {
+  ghs: PayoutAmountRangeInput;
+}
+
+export interface PayoutLimitsInput {
+  amount: PayoutAmountLimitsInput;
+}
+
+export interface SetPayoutLimitsRequest {
+  limits: PayoutLimitsInput;
+}
+
+export const PayoutBTAgingSpecIds = {
+  Immediate: 'bt_aging_spec_immediate',
+  Hourly24: 'bt_aging_spec_24_hourly',
+  Hourly48: 'bt_aging_spec_48_hourly',
+  Hourly168: 'bt_aging_spec_168_hourly',
+} as const;
+export type PayoutBTAgingSpecId = (typeof PayoutBTAgingSpecIds)[keyof typeof PayoutBTAgingSpecIds];
+
+export interface PayoutBTAgingSpecSelection {
+  id: PayoutBTAgingSpecId;
+}
+
+export interface SetPayoutBTAgingSpecRequest {
+  btAgingSpec: PayoutBTAgingSpecSelection;
 }
 
 export interface SchedulePayoutRequest {
