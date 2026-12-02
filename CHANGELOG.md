@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [15.1.0] - 2026-12-02
+
+- Added strongly typed payout settings operations for configuring GHS amount
+  limits and selecting the balance-transaction aging specification.
+
 ## [15.0.0] - 2026-11-23
 
 - **Breaking:** removed provider-specific Chime delivery-event fields and the

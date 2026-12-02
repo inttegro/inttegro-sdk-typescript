@@ -32,7 +32,13 @@ export class Payouts {
     );
   }
 
-  /** Set the inclusive GHS payout range in minor currency units. */
+  /**
+   * Updates the inclusive payout amount range for GHS.
+   *
+   * Amounts are integral minor units, so `25000` represents GHS 250.00. The
+   * minimum must not exceed the maximum, and both values must be permitted by
+   * the application's operating policy. Returns the effective payout settings.
+   */
   async setLimits(request: SetPayoutLimitsRequest): Promise<PayoutSettingsMutation> {
     return this.httpClient.postResource<PayoutSettingsMutation>(
       '/payouts/set_limits',
@@ -41,7 +47,13 @@ export class Payouts {
     );
   }
 
-  /** Select the balance-transaction aging rule used for payouts. */
+  /**
+   * Selects when balance transactions become eligible for future payouts.
+   *
+   * The selected canonical rule must be permitted by the application's
+   * operating policy. Changing it does not rewrite payouts that have already
+   * been created. Returns the effective payout settings.
+   */
   async setBTAgingSpec(request: SetPayoutBTAgingSpecRequest): Promise<PayoutSettingsMutation> {
     return this.httpClient.postResource<PayoutSettingsMutation>(
       '/payouts/set_bt_aging_spec',
