@@ -61,13 +61,21 @@ export interface PayoutSettingsMutationSchedule {
   type: string;
 }
 
+export interface PayoutLimitValue {
+  value: number;
+}
+
 export interface PayoutAmountLimits {
-  min: Amount;
-  max: Amount;
+  min: PayoutLimitValue;
+  max: PayoutLimitValue;
+}
+
+export interface PayoutAmountLimitsByCurrency {
+  ghs: PayoutAmountLimits;
 }
 
 export interface PayoutSettingsLimits {
-  amount: PayoutAmountLimits;
+  amount: PayoutAmountLimitsByCurrency;
 }
 
 export interface PayoutSettingsLookup {
@@ -77,11 +85,17 @@ export interface PayoutSettingsLookup {
   schedule?: PayoutSettingsLookupSchedule;
 }
 
+/** Effective payout settings returned after a configuration change. */
 export interface PayoutSettingsMutation {
+  /** Updated currency-to-financial-account assignments, when returned. */
   destinations?: PayoutDestinations;
+  /** Payout settings identifier, when returned. */
   id?: string;
+  /** Updated foreign-exchange setting, when returned. */
   fxEnabled?: boolean;
+  /** Effective platform payout amount limits. */
   limits: PayoutSettingsLimits;
+  /** Updated payout schedule, when returned. */
   schedule?: PayoutSettingsMutationSchedule;
 }
 
@@ -92,6 +106,53 @@ export interface PayoutDestinations {
 
 export interface SetPayoutDestinationsRequest {
   destinations: PayoutDestinations;
+}
+
+/** Inclusive GHS payout range, expressed in pesewas. */
+export interface PayoutAmountRangeInput {
+  /** Smallest permitted payout amount. Must not exceed `max`. */
+  min: number;
+  /** Largest permitted payout amount. */
+  max: number;
+}
+
+/** Currency-specific ranges accepted by the payout limits operation. */
+export interface PayoutAmountLimitsInput {
+  /** Inclusive range for Ghana cedi payouts. */
+  ghs: PayoutAmountRangeInput;
+}
+
+/** Typed payout limits to update. */
+export interface PayoutLimitsInput {
+  /** Inclusive amount ranges keyed by supported currency. */
+  amount: PayoutAmountLimitsInput;
+}
+
+/** Request for updating the application's payout amount limits. */
+export interface SetPayoutLimitsRequest {
+  /** Payout limit values to apply. */
+  limits: PayoutLimitsInput;
+}
+
+/** Canonical balance-transaction aging rules accepted by the payout API. */
+export const PayoutBTAgingSpecIds = {
+  Immediate: 'bt_aging_spec_immediate',
+  Hourly24: 'bt_aging_spec_24_hourly',
+  Hourly48: 'bt_aging_spec_48_hourly',
+  Hourly168: 'bt_aging_spec_168_hourly',
+} as const;
+export type PayoutBTAgingSpecId = (typeof PayoutBTAgingSpecIds)[keyof typeof PayoutBTAgingSpecIds];
+
+/** Selects one canonical payout aging rule. */
+export interface PayoutBTAgingSpecSelection {
+  /** Stable public identifier for the rule to apply. */
+  id: PayoutBTAgingSpecId;
+}
+
+/** Request for changing payout balance-transaction aging. */
+export interface SetPayoutBTAgingSpecRequest {
+  /** Rule to use for future payout eligibility checks. */
+  btAgingSpec: PayoutBTAgingSpecSelection;
 }
 
 export interface SchedulePayoutRequest {

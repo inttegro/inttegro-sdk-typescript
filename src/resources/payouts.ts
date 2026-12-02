@@ -10,7 +10,9 @@ import {
   ResourceSearchPage,
   ResourceSearchRequest,
   SchedulePayoutRequest,
+  SetPayoutBTAgingSpecRequest,
   SetPayoutDestinationsRequest,
+  SetPayoutLimitsRequest,
 } from '../types';
 import { throwIfValidationErrors, validateRequired } from '../utils/validation';
 
@@ -25,6 +27,36 @@ export class Payouts {
 
     return this.httpClient.postResource<PayoutSettingsMutation>(
       '/payouts/set_destinations',
+      'settings',
+      request
+    );
+  }
+
+  /**
+   * Updates the inclusive payout amount range for GHS.
+   *
+   * Amounts are integral minor units, so `25000` represents GHS 250.00. The
+   * minimum must not exceed the maximum, and both values must be permitted by
+   * the application's operating policy. Returns the effective payout settings.
+   */
+  async setLimits(request: SetPayoutLimitsRequest): Promise<PayoutSettingsMutation> {
+    return this.httpClient.postResource<PayoutSettingsMutation>(
+      '/payouts/set_limits',
+      'settings',
+      request
+    );
+  }
+
+  /**
+   * Selects when balance transactions become eligible for future payouts.
+   *
+   * The selected canonical rule must be permitted by the application's
+   * operating policy. Changing it does not rewrite payouts that have already
+   * been created. Returns the effective payout settings.
+   */
+  async setBTAgingSpec(request: SetPayoutBTAgingSpecRequest): Promise<PayoutSettingsMutation> {
+    return this.httpClient.postResource<PayoutSettingsMutation>(
+      '/payouts/set_bt_aging_spec',
       'settings',
       request
     );

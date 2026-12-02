@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: inttegro/openapi
-          ref: 79980448e93b76929e4b940f8db29d7f6128e527
+          ref: a09de9698f6dd30fef813bd4e41c60689620c971
           path: openapi
           persist-credentials: false
 
