@@ -11,6 +11,7 @@ export * from './requests';
 export * from './customer';
 export * from './products';
 export * from './prices';
+export * from './offers';
 
 // Order types
 export {

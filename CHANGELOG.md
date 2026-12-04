@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [15.2.0] - 2026-12-04
+
+- Added typed coupon, discount, and promotion resources covering their complete
+  public operation sets.
+
 ## [15.1.0] - 2026-12-02
 
 - Added strongly typed payout settings operations for configuring GHS amount

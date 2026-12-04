@@ -110,6 +110,52 @@ describe('TypeScript API casing', () => {
     expect((response.order as Record<string, unknown>).payment_status).toBeUndefined();
   });
 
+  it('deserializes promotion lifecycle and schedule timestamps', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse({
+          promo: {
+            id: 'prm_123',
+            schedule: {
+              starts_at: '2026-12-01T00:00:00.000Z',
+              ends_at: '2026-12-31T23:59:59.000Z',
+            },
+            first_activated_at: '2026-12-01T00:00:01.000Z',
+            activated_at: '2026-12-01T00:00:02.000Z',
+            deactivated_at: '2026-12-02T00:00:00.000Z',
+            schedule_adjustments: [
+              {
+                previous_ends_at: '2026-12-30T23:59:59.000Z',
+                ends_at: '2026-12-31T23:59:59.000Z',
+              },
+            ],
+          },
+        })
+      )
+    );
+
+    const client = new HttpClient({ apiKey: 'sk_test' });
+    const response = await client.post<{
+      promo: {
+        schedule: { startsAt: Date; endsAt: Date };
+        firstActivatedAt: Date;
+        activatedAt: Date;
+        deactivatedAt: Date;
+        scheduleAdjustments: Array<{ previousEndsAt: Date; endsAt: Date }>;
+      };
+    }>('/promos/lookup', { promoId: 'prm_123' });
+
+    expect(response.promo.schedule.startsAt).toEqual(new Date('2026-12-01T00:00:00.000Z'));
+    expect(response.promo.schedule.endsAt).toEqual(new Date('2026-12-31T23:59:59.000Z'));
+    expect(response.promo.firstActivatedAt).toEqual(new Date('2026-12-01T00:00:01.000Z'));
+    expect(response.promo.activatedAt).toEqual(new Date('2026-12-01T00:00:02.000Z'));
+    expect(response.promo.deactivatedAt).toEqual(new Date('2026-12-02T00:00:00.000Z'));
+    expect(response.promo.scheduleAdjustments[0].previousEndsAt).toEqual(
+      new Date('2026-12-30T23:59:59.000Z')
+    );
+  });
+
   it('serializes Date request fields as ISO-8601 timestamps', async () => {
     const calls: RequestInit[] = [];
     vi.stubGlobal(
