@@ -29,6 +29,9 @@ import { PurchaseIntents } from './resources/purchase-intents';
 import { FileReferences } from './resources/file-references';
 import { Refunds } from './resources/refunds';
 import { OperatingPolicies } from './resources/operating-policies';
+import { Coupons } from './resources/coupons';
+import { Discounts } from './resources/discounts';
+import { Promotions } from './resources/promotions';
 
 /**
  * Main Inttegro SDK client
@@ -101,6 +104,12 @@ export class InttegroClient {
   public readonly fileReferences: FileReferences;
   /** Refunds resource */
   public readonly refunds: Refunds;
+  /** Coupons resource */
+  public readonly coupons: Coupons;
+  /** Discounts resource */
+  public readonly discounts: Discounts;
+  /** Promotions resource */
+  public readonly promotions: Promotions;
 
   /**
    * Create a new Inttegro SDK client
@@ -139,6 +148,9 @@ export class InttegroClient {
     this.purchaseIntents = new PurchaseIntents(this.httpClient);
     this.fileReferences = new FileReferences(this.httpClient);
     this.refunds = new Refunds(this.httpClient);
+    this.coupons = new Coupons(this.httpClient);
+    this.discounts = new Discounts(this.httpClient);
+    this.promotions = new Promotions(this.httpClient);
   }
 
   /**

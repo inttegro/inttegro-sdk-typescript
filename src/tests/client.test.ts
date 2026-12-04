@@ -21,6 +21,9 @@ describe('InttegroClient', () => {
       expect(client.keys).toBeDefined();
       expect(client.purchaseIntents).toBeDefined();
       expect(client.fileReferences).toBeDefined();
+      expect(client.coupons).toBeDefined();
+      expect(client.discounts).toBeDefined();
+      expect(client.promotions).toBeDefined();
     });
 
     it('should throw error when API key is missing', () => {
