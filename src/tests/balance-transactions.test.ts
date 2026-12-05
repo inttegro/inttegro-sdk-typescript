@@ -21,7 +21,13 @@ describe('BalanceTransactions', () => {
         type: 'payment',
         paymentId: 'py_123',
         orderId: 'or_123',
-        amount: { currency: 'GHS', value: 2500 },
+        amount: {
+          available: 1500,
+          currency: 'GHS',
+          pending: 1000,
+          spent: 0,
+          value: 2500,
+        },
         allocations: [
           {
             id: 'bta_123',
@@ -56,6 +62,8 @@ describe('BalanceTransactions', () => {
       expect(transaction.refundId).toBeUndefined();
       expect(transaction.allocations?.[0]?.type).toBe('payout');
       expect(transaction.availableAmount?.value).toBe(1500);
+      expect(transaction.amount.available).toBe(1500);
+      expect(transaction.amount.spent).toBe(0);
     }
   });
 
@@ -82,7 +90,13 @@ describe('BalanceTransactions', () => {
         type: 'payment',
         paymentId: 'py_123',
         orderId: 'or_123',
-        amount: { currency: 'GHS', value: 2500 },
+        amount: {
+          available: 1500,
+          currency: 'GHS',
+          pending: 1000,
+          spent: 0,
+          value: 2500,
+        },
         createdAt: '2026-08-31T12:00:00Z',
       },
     };
@@ -101,6 +115,24 @@ describe('BalanceTransactions', () => {
       pageNumber: 1,
       pageSize: 20,
     });
+  });
+
+  it.each([
+    [{}, { pageNumber: 1, pageSize: 20 }],
+    [{ pageSize: 256 }, { pageNumber: 1, pageSize: 256 }],
+    [{ pageNumber: 0 }, { pageNumber: 0, pageSize: 20 }],
+    [
+      { pageNumber: 7, pageSize: 64 },
+      { pageNumber: 7, pageSize: 64 },
+    ],
+  ])('sends required pagination defaults for %o', async (request, expected) => {
+    const postSpy = vi
+      .spyOn(httpClient, 'post')
+      .mockResolvedValue({ page: { number: expected.pageNumber, size: 0, transactions: [] } });
+
+    await balanceTransactions.page(request);
+
+    expect(postSpy).toHaveBeenCalledWith('/balance_transactions/page', expected);
   });
 
   it('should validate transaction_id for lookup', async () => {
