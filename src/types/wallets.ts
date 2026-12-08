@@ -1,15 +1,15 @@
 import type { MobileMoneyNetwork } from './payment-methods';
 
-export const WalletTypes = { MobileMoney: 'mobile_money' } as const;
-export type WalletType = (typeof WalletTypes)[keyof typeof WalletTypes];
+export const Types = { MobileMoney: 'mobile_money' } as const;
+export type Type = (typeof Types)[keyof typeof Types];
 
-export interface WalletMobileMoney {
+export interface MobileMoney {
   id?: string;
   accountNumber: string;
   network: MobileMoneyNetwork;
 }
 
-export interface WalletConfig {
-  type: WalletType;
-  mobileMoney?: WalletMobileMoney;
+export interface Wallet {
+  type: Type;
+  mobileMoney?: MobileMoney;
 }
