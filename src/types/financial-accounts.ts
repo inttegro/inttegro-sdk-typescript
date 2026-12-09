@@ -1,5 +1,5 @@
-import type { BankAccountConfig, BankAccountOwner } from './bank-accounts';
-import type { WalletConfig } from './wallets';
+import type * as bankAccounts from './bank-accounts';
+import type * as wallets from './wallets';
 import type { CustomData, CustomDataInput, CustomDataPatch } from './custom-data';
 
 export const FinancialAccountTypes = {
@@ -49,23 +49,23 @@ interface FinancialAccountRequestBase {
 
 export interface FinancialAccountWalletRequest extends FinancialAccountRequestBase {
   type: 'wallet';
-  owner: BankAccountOwner;
-  wallet: WalletConfig;
+  owner: bankAccounts.Owner;
+  wallet: wallets.Wallet;
   bankAccount?: never;
   doshAccount?: never;
 }
 
 export type FinancialAccountBankRequest = FinancialAccountRequestBase & {
   type: 'bank_account';
-  bankAccount: BankAccountConfig;
+  bankAccount: bankAccounts.BankAccount;
   wallet?: never;
   doshAccount?: never;
-  owner?: BankAccountOwner;
+  owner?: bankAccounts.Owner;
 };
 
 export interface FinancialAccountDoshRequest extends FinancialAccountRequestBase {
   type: 'dosh_account';
-  owner: BankAccountOwner;
+  owner: bankAccounts.Owner;
   doshAccount: DoshAccount;
   wallet?: never;
   bankAccount?: never;
@@ -85,12 +85,12 @@ export interface FinancialAccount {
   fingerprint: string;
   pullConfiguration?: PullPushConfig;
   pushConfiguration?: PullPushConfig;
-  wallet?: WalletConfig;
-  bankAccount?: BankAccountConfig;
+  wallet?: wallets.Wallet;
+  bankAccount?: bankAccounts.BankAccount;
   doshAccount?: DoshAccount;
   customData?: CustomData;
   verification?: FinancialAccountVerification;
-  owner?: BankAccountOwner;
+  owner?: bankAccounts.Owner;
   disconnectedAt?: Date | null;
   createdAt?: Date;
 }
@@ -127,7 +127,7 @@ export interface UpdateFinancialAccountRequest {
   description?: string;
   reference?: string;
   customData?: CustomDataPatch;
-  owner?: BankAccountOwner;
+  owner?: bankAccounts.Owner;
 }
 
 export interface ToggleFinancialAccountRequest {

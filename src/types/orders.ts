@@ -5,9 +5,9 @@ import type { ProductType } from './products';
 import type { RequestMeta } from './requests';
 import { PaymentMethodData, MobileMoneyNetwork } from './payment-methods';
 import { Address, CustomerData } from './customer';
-import type { BankAccountConfig } from './bank-accounts';
+import type * as bankAccounts from './bank-accounts';
 import type { DoshAccount, FinancialAccountType } from './financial-accounts';
-import type { WalletType } from './wallets';
+import type * as wallets from './wallets';
 import { Payment, type PaymentNextAction } from './payments';
 import type { Refund } from './refunds';
 
@@ -267,13 +267,13 @@ export interface OrderPayoutSettings {
     financialAccountData?: {
       type: FinancialAccountType;
       wallet?: {
-        type: WalletType;
+        type: wallets.Type;
         mobileMoney?: {
           accountNumber: string;
           network: MobileMoneyNetwork;
         };
       } | null;
-      bankAccount?: BankAccountConfig | null;
+      bankAccount?: bankAccounts.BankAccount | null;
       doshAccount?: DoshAccount | null;
     };
   };

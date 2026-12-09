@@ -32,17 +32,17 @@ describe('domain constants', () => {
     expect(RefundReasons.RequestedByCustomer).toBe('requested_by_customer');
     expect(UploadRequestStatuses.Pending).toBe('pending');
     expect(OtpStatuses.PendingVerification).toBe('pending_verification');
-    expect(wallets.WalletTypes.MobileMoney).toBe('mobile_money');
-    expect(bankAccounts.BankAccountTypes.GhanaBankAccount).toBe('ghana_bank_account');
+    expect(wallets.Types.MobileMoney).toBe('mobile_money');
+    expect(bankAccounts.Types.GhanaBankAccount).toBe('ghana_bank_account');
   });
 
   it('organizes financial-account variants into wallet and bank-account modules', () => {
-    const wallet: wallets.WalletConfig = {
-      type: wallets.WalletTypes.MobileMoney,
+    const wallet: wallets.Wallet = {
+      type: wallets.Types.MobileMoney,
       mobileMoney: { accountNumber: '233200000000', network: 'mtn' },
     };
-    const bankAccount: bankAccounts.BankAccountConfig = {
-      type: bankAccounts.BankAccountTypes.GhanaBankAccount,
+    const bankAccount: bankAccounts.BankAccount = {
+      type: bankAccounts.Types.GhanaBankAccount,
       ghanaBankAccount: { number: '0123456789' },
     };
 

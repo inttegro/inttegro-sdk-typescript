@@ -24,10 +24,16 @@ export class BalanceTransactions {
   }
 
   async page(request: PageBalanceTransactionsRequest = {}): Promise<BalanceTransactionPage> {
+    // The API requires both pagination keys. Nullish defaults preserve an
+    // explicit page number of zero, which requests an empty page.
+    const pagination = {
+      pageNumber: request.pageNumber ?? 1,
+      pageSize: request.pageSize ?? 20,
+    };
     return this.httpClient.postResource<BalanceTransactionPage>(
       '/balance_transactions/page',
       'page',
-      request
+      pagination
     );
   }
 }

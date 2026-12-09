@@ -1,7 +1,7 @@
-export const BankAccountTypes = { GhanaBankAccount: 'ghana_bank_account' } as const;
-export type BankAccountType = (typeof BankAccountTypes)[keyof typeof BankAccountTypes];
+export const Types = { GhanaBankAccount: 'ghana_bank_account' } as const;
+export type Type = (typeof Types)[keyof typeof Types];
 
-export interface BankAccountOwnerAddress {
+export interface OwnerAddress {
   id?: string;
   applicationId?: string;
   name: string;
@@ -14,9 +14,9 @@ export interface BankAccountOwnerAddress {
   country: string;
 }
 
-export interface BankAccountOwner {
+export interface Owner {
   name: string;
-  address: BankAccountOwnerAddress;
+  address: OwnerAddress;
 }
 
 export interface GhanaBankAccount {
@@ -25,11 +25,11 @@ export interface GhanaBankAccount {
   number: string;
   sortCode?: string;
   swiftCode?: string;
-  holder?: BankAccountOwner;
+  holder?: Owner;
 }
 
-export interface BankAccountConfig {
+export interface BankAccount {
   id?: string;
-  type: BankAccountType;
+  type: Type;
   ghanaBankAccount?: GhanaBankAccount;
 }

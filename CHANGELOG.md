@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [16.0.0] - 2026-12-09
+
+- **Breaking:** renamed redundant bank-account and wallet type prefixes.
+- **Breaking:** aligned balance-transaction models to the public contract, including payment amount partitions and removal of payout-configuration fields from the transaction payload.
+
 ## [15.2.0] - 2026-12-04
 
 - Added typed coupon, discount, and promotion resources covering their complete

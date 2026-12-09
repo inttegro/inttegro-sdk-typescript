@@ -9,11 +9,13 @@ export interface LookupBalanceTransactionRequest {
   transactionId: string;
 }
 
-export interface PayoutConfiguration {
-  enableFx: false;
-  destination: {
-    financialAccountId: string;
-  };
+export interface PaymentBalanceTransactionAmount extends Amount {
+  /** Portion still available for a refund or payout, in minor units. */
+  available: number;
+  /** Portion committed to unresolved refunds or payouts, in minor units. */
+  pending: number;
+  /** Portion consumed by completed refunds or payouts, in minor units. */
+  spent: number;
 }
 
 export const BalanceTransactionTypes = {
@@ -60,20 +62,19 @@ export interface BalanceTransactionPayoutAllocation extends BalanceTransactionAl
 export type BalanceTransactionAllocation =
   BalanceTransactionRefundAllocation | BalanceTransactionPayoutAllocation;
 
-interface BalanceTransactionBase {
+interface BalanceTransactionBase<TAmount extends Amount = Amount> {
   id: string;
   type: BalanceTransactionType;
-  amount: Amount;
+  amount: TAmount;
   createdAt: Date;
   availableAt?: Date;
   /** @deprecated Inspect allocations for current payout participation. */
   claimedAt?: Date;
   /** @deprecated Inspect completed allocations for consumed amounts. */
   paidAt?: Date;
-  payoutConfiguration?: PayoutConfiguration | null;
 }
 
-export interface PaymentBalanceTransaction extends BalanceTransactionBase {
+export interface PaymentBalanceTransaction extends BalanceTransactionBase<PaymentBalanceTransactionAmount> {
   type: 'payment';
   orderId: string;
   paymentId: string;
